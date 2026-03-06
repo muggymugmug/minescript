@@ -2669,8 +2669,11 @@ public class Minescript {
           args.expectSize(2);
           Double yaw = args.getDouble(0);
           Double pitch = args.getDouble(1);
-          player.setYRot(yaw.floatValue() % 360.0f);
-          player.setXRot(pitch.floatValue() % 360.0f);
+          player.setYRot(yaw.floatValue());
+          player.yRotO = yaw.floatValue();
+          float clampedPitch = Math.max(-90.0f, Math.min(90.0f, pitch.floatValue()));
+          player.setXRot(clampedPitch);
+          player.xRotO = clampedPitch;
           return ScriptValue.TRUE;
         }
 
